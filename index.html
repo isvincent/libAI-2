@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>高中圖書館 AI 應用管理與服務方案</title>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --text:#172033; --muted:#65758b; --navy:#1f3a5f;
+  --blue:#2d6cdf; --green:#2e8b57; --orange:#f59e0b; --purple:#7c3aed; --red:#dc2626; --cyan:#12b5cb;
+  --line:#dbe4ef; --shadow:0 20px 60px rgba(15,23,42,.12); --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(135deg,#f8fbff 0%,#eef5ff 45%,#f7fbf5 100%);color:var(--text);}
+a{color:inherit}
+.hero{padding:52px 24px 30px;position:relative;overflow:hidden;background:radial-gradient(circle at 10% 20%,rgba(45,108,223,.18),transparent 28%),radial-gradient(circle at 90% 10%,rgba(124,58,237,.15),transparent 30%);}
+.wrap{max-width:1160px;margin:0 auto}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.72);color:var(--navy);font-weight:700;font-size:14px;backdrop-filter:blur(8px)}
+h1{font-size:clamp(34px,5vw,62px);line-height:1.1;margin:22px 0 14px;color:var(--navy);letter-spacing:-1px}
+.lead{font-size:clamp(17px,2.1vw,22px);line-height:1.7;color:#475569;max-width:920px;margin:0 0 26px}
+.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.pillar{background:rgba(255,255,255,.82);border:1px solid rgba(219,228,239,.9);box-shadow:var(--shadow);padding:20px;border-radius:var(--radius);min-height:150px}
+.pillar .icon{font-size:30px}
+.pillar h3{margin:8px 0 8px;color:var(--navy)}
+.pillar p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 22px;overflow:auto}
+.nav-links{display:flex;gap:8px;white-space:nowrap}
+.nav-links a,.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;text-decoration:none;color:#334155;font-weight:700;font-size:14px;cursor:pointer}
+.nav-links a:hover,.btn:hover{border-color:var(--blue);color:var(--blue)}
+main{padding:30px 24px 80px}
+section{max-width:1160px;margin:0 auto 34px}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:16px}
+h2{font-size:clamp(26px,3vw,38px);margin:0;color:var(--navy)}
+.sub{color:var(--muted);line-height:1.7;margin:6px 0 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:15px;min-width:220px}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.project{border:1px solid var(--line);border-radius:20px;background:#fff;padding:18px;position:relative;overflow:hidden;transition:.2s transform,.2s box-shadow}
+.project:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,23,42,.12)}
+.project::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--blue)}
+.project[data-category="館務管理"]::before{background:var(--blue)}
+.project[data-category="作業服務"]::before{background:var(--green)}
+.project[data-category="教師支援"]::before{background:var(--purple)}
+.project[data-category="學生服務"]::before{background:var(--orange)}
+.project[data-category="AI素養"]::before{background:var(--red)}
+.tag{display:inline-block;border-radius:999px;background:#eef2ff;color:#34438a;padding:5px 9px;font-size:12px;font-weight:800;margin-bottom:10px}
+.project h3{margin:0 0 8px;color:#111827;font-size:20px}
+.project p{color:#475569;line-height:1.6;margin:6px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.metric{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px}
+.metric b{display:block;color:var(--navy);font-size:13px}
+.dots{letter-spacing:2px;color:var(--orange);font-size:18px;white-space:nowrap}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:stage}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;min-height:210px}
+.stage::before{counter-increment:stage;content:counter(stage);position:absolute;right:16px;top:16px;background:var(--navy);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:900}
+.stage h3{color:var(--navy);margin:0 0 10px;font-size:22px}
+.stage ul{padding-left:20px;line-height:1.8;color:#475569;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:10px 14px;border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;font-weight:800;color:#475569}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}
+.panel.active{display:block}
+.table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}
+.table th,.table td{border:1px solid var(--line);padding:13px;vertical-align:top;text-align:left}
+.table th{background:var(--navy);color:#fff}
+.table tr:nth-child(even) td{background:#f8fafc}
+.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.flow{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.flow .step{font-weight:900;font-size:28px;color:var(--blue)}
+.flow h3{margin:2px 0 8px;color:var(--navy)}
+.flow p{margin:0;color:#475569;line-height:1.6}
+.accordion{display:grid;gap:10px}
+.acc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.acc button{width:100%;text-align:left;background:#fff;border:0;padding:16px 18px;font-size:17px;font-weight:900;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.acc .body{display:none;padding:0 18px 18px;color:#475569;line-height:1.75}
+.acc.open .body{display:block}
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.check input{min-width:auto;width:20px;height:20px;margin-top:3px}
+.check span{line-height:1.55;color:#475569}
+.callout{border-left:7px solid var(--orange);background:#fff7ed;padding:18px;border-radius:16px;color:#7c2d12;line-height:1.7}
+.footer{text-align:center;color:#64748b;padding:30px 16px 60px}
+.hidden{display:none!important}
+@media(max-width:950px){.hero-grid,.project-grid,.timeline,.workflow{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.hero-grid,.project-grid,.timeline,.workflow,.checklist{grid-template-columns:1fr}.nav-inner{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="badge">📚 高中圖書館主任版｜AI 應用藍圖</div>
+    <h1>高中圖書館 AI 應用管理與服務方案</h1>
+    <p class="lead">把 AI 從單純聊天工具，轉化為館務自動化、教師教學支援、學生自主學習與 AI 資訊素養的整合服務系統。</p>
+    <div class="hero-grid">
+      <div class="pillar"><div class="icon">⚙️</div><h3>館務自動化</h3><p>書目整理、月報產製、活動成果與借閱分析。</p></div>
+      <div class="pillar"><div class="icon">🧑‍🏫</div><h3>教師教學支援</h3><p>課程閱讀包、學習單、導讀問題與協作教學。</p></div>
+      <div class="pillar"><div class="icon">🎒</div><h3>學生自主學習</h3><p>閱讀推薦、研究問題、學習計畫與反思檢核。</p></div>
+      <div class="pillar"><div class="icon">🛡️</div><h3>AI 與資訊素養</h3><p>提問、查證、引用、個資與學術誠信。</p></div>
+    </div>
+  </div>
+</header>
+<nav>
+  <div class="nav-inner">
+    <div class="nav-links">
+      <a href="#map">應用地圖</a><a href="#projects">實作專案</a><a href="#roadmap">導入時程</a><a href="#workflow">工作流</a><a href="#literacy">AI素養</a><a href="#risk">風險檢核</a>
+    </div>
+    <button class="btn" onclick="window.print()">列印／另存 PDF</button>
+  </div>
+</nav>
+<main>
+<section id="map">
+  <div class="section-title"><div><h2>一、AI 應用地圖</h2><p class="sub">從管理、服務、教學與素養四條軸線設計高中圖書館 AI 服務。</p></div></div>
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" data-tab="t1">館務管理</button><button class="tab" data-tab="t2">作業服務</button><button class="tab" data-tab="t3">教師支援</button><button class="tab" data-tab="t4">學生服務</button>
+    </div>
+    <div class="panel active" id="t1"><table class="table"><tr><th>工作</th><th>AI 可協助</th><th>效益</th></tr><tr><td>館藏資料</td><td>批次產生摘要、主題詞、適讀年級、推薦理由。</td><td>讓書目資料變成可閱讀、可推薦、可教學的內容。</td></tr><tr><td>書展與推廣</td><td>產生主題名稱、展區、導讀、提問卡、社群文案。</td><td>縮短活動準備時間，提高館藏能見度。</td></tr><tr><td>借閱分析</td><td>分析年級、月份、類別、熱門與冷門館藏。</td><td>支援採購、複本與館藏淘汰決策。</td></tr></table></div>
+    <div class="panel" id="t2"><table class="table"><tr><th>服務</th><th>AI 可協助</th><th>效益</th></tr><tr><td>FAQ 小幫手</td><td>回答開館時間、借還書規則、空間預約、資料庫使用。</td><td>減少櫃檯重複回答。</td></tr><tr><td>自助導覽</td><td>依學生問題引導到書架、資料庫、活動頁或館員。</td><td>降低新生與教師找資源的門檻。</td></tr></table></div>
+    <div class="panel" id="t3"><table class="table"><tr><th>教師需求</th><th>AI 可協助</th><th>效益</th></tr><tr><td>課程閱讀包</td><td>依科目與單元產生書單、文章、討論題與學習單。</td><td>圖書館成為課程資源中心。</td></tr><tr><td>協作教學</td><td>設計 50 分鐘活動、查證任務、出口票與形成性評量。</td><td>提高教師採用圖書館資源的意願。</td></tr></table></div>
+    <div class="panel" id="t4"><table class="table"><tr><th>學生需求</th><th>AI 可協助</th><th>效益</th></tr><tr><td>閱讀推薦</td><td>把模糊需求轉成 3 到 5 本推薦書與閱讀順序。</td><td>增加借閱與閱讀動機。</td></tr><tr><td>自主學習</td><td>縮小主題、設計週進度、產生關鍵字與檢核表。</td><td>支援學習歷程與探究能力。</td></tr></table></div>
+  </div>
+</section>
+<section id="projects">
+  <div class="section-title"><div><h2>二、10 個優先實作專案</h2><p class="sub">可依分類、關鍵字與複雜度快速篩選。</p></div></div>
+  <div class="controls"><input id="search" placeholder="搜尋專案、工具或效益..." /><select id="cat"><option value="all">全部分類</option><option>館務管理</option><option>作業服務</option><option>教師支援</option><option>學生服務</option><option>AI素養</option></select><select id="complex"><option value="all">全部複雜度</option><option>低</option><option>中</option></select></div>
+  <div class="project-grid" id="projectGrid"></div>
+</section>
+<section id="roadmap">
+  <div class="section-title"><div><h2>三、導入時程</h2><p class="sub">先從可見成果做起，再逐步擴展到知識庫與系統整合。</p></div></div>
+  <div class="timeline">
+    <div class="stage"><h3>1 個月內</h3><ul><li>整理 FAQ</li><li>建立 AI 指令模板</li><li>主題書展文案</li><li>AI 素養入門課</li></ul></div>
+    <div class="stage"><h3>1-3 個月</h3><ul><li>館藏摘要批次化</li><li>教師資源包流程</li><li>自主學習諮詢</li><li>活動回饋分析</li></ul></div>
+    <div class="stage"><h3>3-6 個月</h3><ul><li>AI 小幫手</li><li>協作教學模組</li><li>圖書館知識庫</li><li>數據儀表板</li></ul></div>
+    <div class="stage"><h3>6-12 個月</h3><ul><li>RAG 問答</li><li>校務／館藏系統整合</li><li>館藏推薦演算法</li><li>AI 素養課程地圖</li></ul></div>
+  </div>
+</section>
+<section id="workflow">
+  <div class="section-title"><div><h2>四、半自動工作流</h2><p class="sub">適合以 Google 表單、試算表與生成式 AI 建立低門檻流程。</p></div></div>
+  <div class="workflow"><div class="flow"><div class="step">01</div><h3>收件</h3><p>教師或學生透過表單提出需求，例如書籍推薦、課程資源、自主學習諮詢。</p></div><div class="flow"><div class="step">02</div><h3>整理</h3><p>資料進入試算表，AI 協助摘要、分類、產生初稿。</p></div><div class="flow"><div class="step">03</div><h3>審核</h3><p>館員確認內容、來源、語氣、適讀程度與個資風險。</p></div><div class="flow"><div class="step">04</div><h3>輸出</h3><p>產生書單、學習單、公告、Email 回覆或成果報告。</p></div><div class="flow"><div class="step">05</div><h3>回饋</h3><p>蒐集使用回饋，調整模板與知識庫，形成持續優化流程。</p></div></div>
+</section>
+<section id="literacy">
+  <div class="section-title"><div><h2>五、AI 與資訊素養課程</h2><p class="sub">圖書館可設計每次 20 到 50 分鐘的短課程，支援班級教學、自主學習與學習歷程。</p></div></div>
+  <div class="card"><table class="table"><tr><th>課程主題</th><th>學生學到什麼</th></tr><tr><td>如何問出好問題</td><td>Prompt 結構、角色、任務、格式、限制</td></tr><tr><td>AI 會不會亂講</td><td>幻覺、查證、來源比對、可信度判斷</td></tr><tr><td>資料庫搜尋入門</td><td>關鍵字、布林邏輯、同義詞、進階搜尋</td></tr><tr><td>假訊息查核</td><td>來源、作者、日期、證據、交叉驗證</td></tr><tr><td>AI 與著作權</td><td>引用、改寫、合理使用、標註 AI 協助</td></tr><tr><td>AI 不代寫</td><td>學習歷程、學術誠信、作品責任</td></tr></table></div>
+</section>
+<section id="risk">
+  <div class="section-title"><div><h2>六、風險控管與檢核表</h2><p class="sub">AI 導入前後都需保留人工審核、個資保護與學術誠信機制。</p></div></div>
+  <div class="accordion">
+    <div class="acc open"><button>個資與借閱隱私 <span>＋</span></button><div class="body">不要把學生姓名、學號、完整借閱紀錄、輔導資料或敏感身分資料直接上傳外部 AI 工具。借閱分析應先去識別化。</div></div>
+    <div class="acc"><button>AI 內容需要人工審核 <span>＋</span></button><div class="body">書籍分類、推薦內容、學術引用、學生報告、對外公告與校內政策文件都需要館員或教師確認。</div></div>
+    <div class="acc"><button>不以 AI 偵測器作為唯一依據 <span>＋</span></button><div class="body">建議要求學生保留提問紀錄、修改歷程、資料來源與反思紀錄，評量學習過程而非只看最後成品。</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3 style="margin-top:0;color:var(--navy)">導入前檢核</h3>
+    <div class="checklist">
+      <label class="check"><input type="checkbox"><span>資料已去識別化，未上傳姓名、學號、個人借閱清單。</span></label>
+      <label class="check"><input type="checkbox"><span>對外內容已有館員或教師審核。</span></label>
+      <label class="check"><input type="checkbox"><span>學生作品需標註 AI 使用方式與修改歷程。</span></label>
+      <label class="check"><input type="checkbox"><span>閱讀包、資料包與報告均保留來源。</span></label>
+      <label class="check"><input type="checkbox"><span>AI 被定位為協作、檢查、提問與建議，不代寫。</span></label>
+      <label class="check"><input type="checkbox"><span>建立錯誤回報、人工求助與資料更新機制。</span></label>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:16px"><strong>最建議先做：</strong>圖書館 AI FAQ 小幫手、AI 主題書單與書展產生器、自主學習 AI 諮詢流程。這三項能快速看到成效，且風險較低。</div>
+</section>
+</main>
+<footer class="footer">高中圖書館 AI 應用管理與服務方案｜單頁互動版</footer>
+<script>
+const projects = [{"id": 1, "name": "圖書館 FAQ AI 小幫手", "category": "作業服務", "impact": 5, "ease": 5, "complexity": "低", "benefit": "減少重複回答，建立自助式服務入口。", "first": "整理 30 個常見問題與標準答案。", "tools": "RAG、校網、Google Sites、ChatGPT/Gemini"}, {"id": 2, "name": "AI 主題書單產生器", "category": "館務管理", "impact": 5, "ease": 5, "complexity": "低", "benefit": "快速產生主題書展、推薦文與導讀問題。", "first": "從一個月主題開始，輸入館藏清單。", "tools": "試算表、生成式 AI、Canva"}, {"id": 3, "name": "教師課程資源包產生器", "category": "教師支援", "impact": 4, "ease": 4, "complexity": "中", "benefit": "支援各科教師閱讀、討論與探究活動。", "first": "設計教師需求表單。", "tools": "Google Forms、Sheets、AI 模板"}, {"id": 4, "name": "自主學習 AI 諮詢流程", "category": "學生服務", "impact": 5, "ease": 4, "complexity": "中", "benefit": "協助學生從興趣形成研究問題與週進度。", "first": "建立人 → AI → 人檢核模板。", "tools": "ChatGPT、Gemini、表單、學習歷程模板"}, {"id": 5, "name": "館藏摘要與推薦文批次產生", "category": "館務管理", "impact": 4, "ease": 5, "complexity": "低", "benefit": "讓書目資料變成學生看得懂的閱讀入口。", "first": "匯出 CSV，設計摘要欄位。", "tools": "Excel、Sheets、批次提示詞"}, {"id": 6, "name": "借閱資料分析儀表板", "category": "館務管理", "impact": 4, "ease": 3, "complexity": "中", "benefit": "支援採購、書展、複本與冷門館藏決策。", "first": "去識別化借閱資料並統一欄位。", "tools": "Power BI、Looker Studio、Python"}, {"id": 7, "name": "AI 資訊素養課程", "category": "AI素養", "impact": 4, "ease": 5, "complexity": "低", "benefit": "培養學生提問、查證、引用與倫理使用能力。", "first": "設計 1 堂 50 分鐘入門課。", "tools": "AI 工具、資料庫、查核網站"}, {"id": 8, "name": "活動成果自動報告", "category": "館務管理", "impact": 4, "ease": 5, "complexity": "低", "benefit": "降低月報、新聞稿、成果簡報製作時間。", "first": "建立活動紀錄與回饋整理模板。", "tools": "AI 摘要、Word、Slides"}, {"id": 9, "name": "學生閱讀推薦表單", "category": "學生服務", "impact": 4, "ease": 5, "complexity": "低", "benefit": "將模糊需求轉成具體推薦與閱讀順序。", "first": "建立年級、主題、難度與目的欄位。", "tools": "Google Forms、Sheets、AI"}, {"id": 10, "name": "AI 使用規範與檢核表", "category": "AI素養", "impact": 5, "ease": 4, "complexity": "低", "benefit": "降低個資、著作權、代寫與錯誤引用風險。", "first": "制定一頁式規範並提供師生版本。", "tools": "校內規範、檢核表、學習歷程要求"}];
+const grid = document.getElementById('projectGrid');
+const search = document.getElementById('search');
+const cat = document.getElementById('cat');
+const complex = document.getElementById('complex');
+function dots(n){ return '★'.repeat(n) + '☆'.repeat(5-n); }
+function render(){
+  const q = search.value.trim().toLowerCase();
+  const c = cat.value;
+  const x = complex.value;
+  const filtered = projects.filter(p => (c==='all'||p.category===c) && (x==='all'||p.complexity===x) && JSON.stringify(p).toLowerCase().includes(q));
+  grid.innerHTML = filtered.map(p => `<article class="project" data-category="${p.category}"><span class="tag">${p.category}｜複雜度${p.complexity}</span><h3>${p.id}. ${p.name}</h3><p>${p.benefit}</p><div class="metrics"><div class="metric"><b>效益</b><span class="dots">${dots(p.impact)}</span></div><div class="metric"><b>容易度</b><span class="dots">${dots(p.ease)}</span></div></div><p><strong>第一步：</strong>${p.first}</p><p><strong>工具：</strong>${p.tools}</p></article>`).join('') || '<div class="card">找不到符合條件的專案。</div>';
+}
+[search,cat,complex].forEach(el=>el.addEventListener('input',render));
+render();
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active'); document.getElementById(btn.dataset.tab).classList.add('active');
+}));
+document.querySelectorAll('.acc button').forEach(btn=>btn.addEventListener('click',()=>btn.parentElement.classList.toggle('open')));
+</script>
+</body>
+</html>
